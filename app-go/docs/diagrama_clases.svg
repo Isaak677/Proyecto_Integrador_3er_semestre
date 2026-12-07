@@ -1,85 +1,149 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="960" viewBox="0 0 1240 960" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1380" viewBox="0 0 1300 1380" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" xmlns:c2pa="http://c2pa.org/manifest">
 <defs>
 <marker id="flecha" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#594738" stroke-width="1.5"/></marker>
-<marker id="triangulo" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#594738" stroke-width="1.5"/></marker>
-<marker id="rombo" markerWidth="16" markerHeight="12" refX="1" refY="6" orient="auto"><path d="M1,6 L8,1 L15,6 L8,11 Z" fill="#594738" stroke="#594738"/></marker>
-<marker id="rombo-hueco" markerWidth="16" markerHeight="12" refX="1" refY="6" orient="auto"><path d="M1,6 L8,1 L15,6 L8,11 Z" fill="#fff" stroke="#594738" stroke-width="1.5"/></marker>
+<marker id="triangulo" markerWidth="16" markerHeight="16" refX="15" refY="8" orient="auto"><path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="#594738" stroke-width="1.5"/></marker>
+<marker id="romboLleno" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto"><path d="M1,6 L10,1 L19,6 L10,11 Z" fill="#594738" stroke="#594738"/></marker>
+<marker id="romboVacio" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto"><path d="M1,6 L10,1 L19,6 L10,11 Z" fill="#fff" stroke="#594738" stroke-width="1.3"/></marker>
 </defs>
-<rect width="1240" height="960" fill="#FAF7F0"/>
-<rect x="20" y="20" width="480" height="600" rx="6" fill="#F5F0E8" stroke="#6A665F" stroke-dasharray="6 4"/>
-<text x="32" y="42" fill="#6A665F" font-style="italic">paquete cliente (Lado Cliente)</text>
-<rect x="620" y="20" width="600" height="600" rx="6" fill="#F5F0E8" stroke="#6A665F" stroke-dasharray="6 4"/>
-<text x="632" y="42" fill="#6A665F" font-style="italic">paquete servidor (Lado Servidor)</text>
-<rect x="20" y="650" width="1200" height="250" rx="6" fill="#F5F0E8" stroke="#6A665F" stroke-dasharray="6 4"/>
-<text x="32" y="672" fill="#6A665F" font-style="italic">paquete modelo (datos compartidos)</text>
-<rect x="40" y="70" width="440" height="119" fill="#fff" stroke="#594738" stroke-width="1.5"/>
-<rect x="40" y="70" width="440" height="34" fill="#E8DDCC" stroke="#594738" stroke-width="1.5"/>
-<text x="260.0" y="84" text-anchor="middle" fill="#594738" font-size="11">«interface»</text>
-<text x="260.0" y="99" text-anchor="middle" fill="#594738" font-weight="bold">AccionesVideo</text>
-<line x1="40" y1="113" x2="480" y2="113" stroke="#594738"/>
-<text x="50" y="131" fill="#9B3F2B">+VerListado() ([]Video, error)</text>
-<text x="50" y="152" fill="#594738">+Descargar(id string) error</text>
-<text x="50" y="173" fill="#9B3F2B">+PublicarVideo(v Video, rutaArchivo string) error</text>
-<rect x="40" y="290" width="440" height="281" fill="#fff" stroke="#594738" stroke-width="1.5"/>
-<rect x="40" y="290" width="440" height="34" fill="#E8DDCC" stroke="#594738" stroke-width="1.5"/>
-<text x="260.0" y="313" text-anchor="middle" fill="#594738" font-weight="bold" font-size="15">Cliente</text>
-<text x="50" y="339" fill="#594738">-ipServidor string</text>
-<text x="50" y="360" fill="#594738">-usuarioActual Usuario</text>
-<text x="50" y="381" fill="#9B3F2B">-urlAuth, carpetaDescargas, token string</text>
-<line x1="40" y1="390" x2="480" y2="390" stroke="#594738"/>
-<text x="50" y="408" fill="#9B3F2B">+IniciarSesion(usuario, clave, codigo string) error</text>
-<text x="50" y="429" fill="#9B3F2B">+VerListado() ([]Video, error)</text>
-<text x="50" y="450" fill="#594738">+Descargar(id string) error</text>
-<text x="50" y="471" fill="#9B3F2B">+PublicarVideo(v Video, rutaArchivo string) error</text>
-<text x="50" y="492" fill="#9B3F2B">+VerInfo(id string) (*Video, error)</text>
-<text x="50" y="513" fill="#9B3F2B">+Eliminar(id string) error</text>
-<text x="50" y="534" fill="#9B3F2B">+CerrarSesion() error</text>
-<text x="50" y="555" fill="#9B3F2B">+Usuario() Usuario</text>
-<rect x="640" y="70" width="560" height="176" fill="#fff" stroke="#594738" stroke-width="1.5"/>
-<rect x="640" y="70" width="560" height="34" fill="#E8DDCC" stroke="#594738" stroke-width="1.5"/>
-<text x="920.0" y="93" text-anchor="middle" fill="#594738" font-weight="bold" font-size="15">Servidor</text>
-<text x="650" y="119" fill="#594738">-puerto int</text>
-<text x="650" y="140" fill="#9B3F2B">-direccion string</text>
-<text x="650" y="161" fill="#594738">-baseDeVideos *Listado</text>
-<text x="650" y="182" fill="#9B3F2B">-avance, usuarios, registro, validador</text>
-<line x1="640" y1="191" x2="1200" y2="191" stroke="#594738"/>
-<text x="650" y="209" fill="#594738">+Iniciar() error</text>
-<text x="650" y="230" fill="#9B3F2B">+AtenderPeticion(w ResponseWriter, r *Request)</text>
-<rect x="640" y="330" width="560" height="155" fill="#fff" stroke="#594738" stroke-width="1.5"/>
-<rect x="640" y="330" width="560" height="34" fill="#E8DDCC" stroke="#594738" stroke-width="1.5"/>
-<text x="920.0" y="353" text-anchor="middle" fill="#594738" font-weight="bold" font-size="15">Listado</text>
-<text x="650" y="379" fill="#594738">-videosGuardados map[string]Video</text>
-<line x1="640" y1="388" x2="1200" y2="388" stroke="#594738"/>
-<text x="650" y="406" fill="#9B3F2B">+AgregarVideo(v Video, contenido io.Reader, maxBytes int64) (Video, error)</text>
-<text x="650" y="427" fill="#9B3F2B">+BuscarVideo(id string) (Video, error)</text>
-<text x="650" y="448" fill="#9B3F2B">+Listar(categoria string) []Video</text>
-<text x="650" y="469" fill="#9B3F2B">+Eliminar(id string) error</text>
-<rect x="40" y="700" width="300" height="107" fill="#fff" stroke="#594738" stroke-width="1.5"/>
-<rect x="40" y="700" width="300" height="34" fill="#E8DDCC" stroke="#594738" stroke-width="1.5"/>
-<text x="190.0" y="723" text-anchor="middle" fill="#594738" font-weight="bold" font-size="15">Usuario</text>
-<text x="50" y="749" fill="#594738">+ID string</text>
-<text x="50" y="770" fill="#594738">+Nombre string</text>
-<text x="50" y="791" fill="#594738">+EsAdmin bool</text>
-<rect x="640" y="700" width="560" height="191" fill="#fff" stroke="#594738" stroke-width="1.5"/>
-<rect x="640" y="700" width="560" height="34" fill="#E8DDCC" stroke="#594738" stroke-width="1.5"/>
-<text x="920.0" y="723" text-anchor="middle" fill="#594738" font-weight="bold" font-size="15">Video</text>
-<text x="650" y="749" fill="#594738">+ID string</text>
-<text x="650" y="770" fill="#594738">+Titulo string</text>
-<text x="650" y="791" fill="#594738">+PesoMB float64</text>
-<text x="650" y="812" fill="#9B3F2B">+Categoria, Descripcion string</text>
-<text x="650" y="833" fill="#9B3F2B">+Duracion float64</text>
-<text x="650" y="854" fill="#9B3F2B">+SubidoPor string</text>
-<text x="650" y="875" fill="#9B3F2B">+Fecha time.Time</text>
-<line x1="260.0" y1="290" x2="260.0" y2="189" stroke="#594738" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#triangulo)"/>
-<text x="268.0" y="243.5" fill="#594738" font-size="12">implementa</text>
-<line x1="160.0" y1="571" x2="160.0" y2="700" stroke="#594738" stroke-width="1.5" marker-start="url(#rombo)"/>
-<text x="168.0" y="639.5" fill="#594738" font-size="12">tiene (composición)</text>
-<polyline points="480,332.15 560,332.15 560,158.0 640,158.0" fill="none" stroke="#594738" stroke-width="1.5" marker-end="url(#flecha)"/>
-<text x="488" y="326.15" fill="#594738" font-size="12">se conecta (HTTP)</text>
-<line x1="900" y1="246" x2="900" y2="330" stroke="#594738" stroke-width="1.5" marker-start="url(#rombo)"/>
-<text x="910" y="292.0" fill="#594738" font-size="12">tiene (composición)</text>
-<line x1="900" y1="485" x2="900" y2="700" stroke="#594738" stroke-width="1.5" marker-start="url(#rombo-hueco)"/>
-<text x="910" y="596.5" fill="#594738" font-size="12">guarda (agregación)</text>
-<text x="40" y="928" fill="#9B3F2B" font-weight="bold">Rojo = cambió o es nuevo respecto al diagrama de la Fase 3.</text>
-<text x="520" y="928" fill="#6A665F">Paquetes de apoyo (sin clase en el diagrama original): auth, progreso, audit, config, web, xlsx.</text>
-</svg>
+<rect width="1300" height="1380" fill="#FAF7F1"/>
+<rect x="20" y="20" width="560" height="640" rx="6" fill="#F4EFE6" stroke="#9A8F84" stroke-dasharray="5,4"/>
+<text x="32" y="38" font-style="italic" fill="#6B6158">paquete cliente (internal/cliente)</text>
+<rect x="640" y="20" width="640" height="820" rx="6" fill="#F4EFE6" stroke="#9A8F84" stroke-dasharray="5,4"/>
+<text x="652" y="38" font-style="italic" fill="#6B6158">paquete servidor (internal/servidor)</text>
+<rect x="20" y="880" width="1260" height="260" rx="6" fill="#F4EFE6" stroke="#9A8F84" stroke-dasharray="5,4"/>
+<text x="32" y="898" font-style="italic" fill="#6B6158">paquete modelo (internal/modelo, datos compartidos)</text>
+<rect x="50" y="60" width="500" height="111" fill="#fff" stroke="#594738" stroke-width="1.5"/>
+<rect x="50" y="60" width="500" height="30" fill="#E8DDCC" stroke="#594738" stroke-width="1.5"/>
+<text x="300.0" y="71" text-anchor="middle" font-size="9" fill="#594738">«interface»</text>
+<text x="300.0" y="85" text-anchor="middle" font-weight="bold" fill="#594738">AccionesVideo</text>
+<line x1="50" y1="102" x2="550" y2="102" stroke="#594738"/>
+<text x="60" y="119" fill="#9B3F2B">+VerListado() ([]Video, error)</text>
+<text x="60" y="138" fill="#594738">+Descargar(id string) error</text>
+<text x="60" y="157" fill="#9B3F2B">+PublicarVideo(v Video, rutaArchivo string) error</text>
+<rect x="50" y="230" width="500" height="396" fill="#fff" stroke="#594738" stroke-width="1.5"/>
+<rect x="50" y="230" width="500" height="30" fill="#E8DDCC" stroke="#594738" stroke-width="1.5"/>
+<text x="300.0" y="250" text-anchor="middle" font-weight="bold" font-size="14" fill="#594738">Cliente</text>
+<text x="60" y="281" fill="#594738">-ipServidor string</text>
+<text x="60" y="300" fill="#9B3F2B">-urlAuth string</text>
+<text x="60" y="319" fill="#9B3F2B">-carpetaDescargas string</text>
+<text x="60" y="338" fill="#9B3F2B">-conexion *http.Client</text>
+<text x="60" y="357" fill="#594738">-usuarioActual Usuario</text>
+<text x="60" y="376" fill="#9B3F2B">-token string</text>
+<text x="60" y="395" fill="#9B3F2B">-alMedir func(operacion string, codigo int, d Duration)</text>
+<line x1="50" y1="405" x2="550" y2="405" stroke="#594738"/>
+<text x="60" y="422" fill="#9B3F2B">+IniciarSesion(usuario, clave, codigo string) error</text>
+<text x="60" y="441" fill="#9B3F2B">+CerrarSesion() error</text>
+<text x="60" y="460" fill="#9B3F2B">+VerListado() ([]Video, error)</text>
+<text x="60" y="479" fill="#9B3F2B">+VerListadoPorCategoria(categoria string) ([]Video, error)</text>
+<text x="60" y="498" fill="#9B3F2B">+VerInfo(id string) (*Video, error)</text>
+<text x="60" y="517" fill="#594738">+Descargar(id string) error</text>
+<text x="60" y="536" fill="#9B3F2B">+RutaDescarga(id string) string</text>
+<text x="60" y="555" fill="#9B3F2B">+PublicarVideo(v Video, rutaArchivo string) error</text>
+<text x="60" y="574" fill="#9B3F2B">+Eliminar(id string) error</text>
+<text x="60" y="593" fill="#9B3F2B">+Usuario() Usuario</text>
+<text x="60" y="612" fill="#9B3F2B">+RegistrarMetricas(fn func(string, int, Duration))</text>
+<rect x="670" y="60" width="580" height="434" fill="#fff" stroke="#594738" stroke-width="1.5"/>
+<rect x="670" y="60" width="580" height="30" fill="#E8DDCC" stroke="#594738" stroke-width="1.5"/>
+<text x="960.0" y="80" text-anchor="middle" font-weight="bold" font-size="14" fill="#594738">Servidor</text>
+<text x="680" y="111" fill="#594738">-puerto int</text>
+<text x="680" y="130" fill="#9B3F2B">-direccion string</text>
+<text x="680" y="149" fill="#594738">-baseDeVideos *Listado</text>
+<text x="680" y="168" fill="#9B3F2B">-avance *progreso.Store</text>
+<text x="680" y="187" fill="#9B3F2B">-usuarios Directorio</text>
+<text x="680" y="206" fill="#9B3F2B">-registro *audit.Logger</text>
+<text x="680" y="225" fill="#9B3F2B">-validador auth.Validador</text>
+<text x="680" y="244" fill="#9B3F2B">-maxBytes int64</text>
+<text x="680" y="263" fill="#9B3F2B">-interfaz *Web</text>
+<text x="680" y="282" fill="#9B3F2B">-reloj func() time.Time</text>
+<text x="680" y="301" fill="#9B3F2B">-rutas http.Handler, unaVez sync.Once</text>
+<line x1="670" y1="311" x2="1250" y2="311" stroke="#594738"/>
+<text x="680" y="328" fill="#594738">+Iniciar() error</text>
+<text x="680" y="347" fill="#9B3F2B">+AtenderPeticion(w ResponseWriter, r *Request)</text>
+<text x="680" y="366" fill="#9B3F2B">+Cerrar()</text>
+<text x="680" y="385" fill="#9B3F2B">-coleccion(w, r, s *auth.Sesion)</text>
+<text x="680" y="404" fill="#9B3F2B">-elemento(w, r, s *auth.Sesion)</text>
+<text x="680" y="423" fill="#9B3F2B">-subir(w, r, s *auth.Sesion)</text>
+<text x="680" y="442" fill="#9B3F2B">-eliminar(w, r, s *auth.Sesion, id string)</text>
+<text x="680" y="461" fill="#9B3F2B">-completar(w, s *auth.Sesion, id string)</text>
+<text x="680" y="480" fill="#9B3F2B">-exigirAdmin(w, r, s *auth.Sesion) bool</text>
+<rect x="670" y="590" width="580" height="206" fill="#fff" stroke="#594738" stroke-width="1.5"/>
+<rect x="670" y="590" width="580" height="30" fill="#E8DDCC" stroke="#594738" stroke-width="1.5"/>
+<text x="960.0" y="610" text-anchor="middle" font-weight="bold" font-size="14" fill="#594738">Listado</text>
+<text x="680" y="641" fill="#9B3F2B">-mu sync.RWMutex</text>
+<text x="680" y="660" fill="#9B3F2B">-dir string</text>
+<text x="680" y="679" fill="#594738">-videosGuardados map[string]Video</text>
+<line x1="670" y1="689" x2="1250" y2="689" stroke="#594738"/>
+<text x="680" y="706" fill="#9B3F2B">+AgregarVideo(v Video, contenido io.Reader, maxBytes int64) (Video, error)</text>
+<text x="680" y="725" fill="#9B3F2B">+BuscarVideo(id string) (Video, error)</text>
+<text x="680" y="744" fill="#9B3F2B">+Listar(categoria string) []Video</text>
+<text x="680" y="763" fill="#9B3F2B">+Eliminar(id string) error</text>
+<text x="680" y="782" fill="#9B3F2B">+Ruta(id string) string</text>
+<rect x="50" y="920" width="300" height="111" fill="#fff" stroke="#594738" stroke-width="1.5"/>
+<rect x="50" y="920" width="300" height="30" fill="#E8DDCC" stroke="#594738" stroke-width="1.5"/>
+<text x="200.0" y="940" text-anchor="middle" font-weight="bold" font-size="14" fill="#594738">Usuario</text>
+<text x="60" y="971" fill="#594738">+ID string</text>
+<text x="60" y="990" fill="#594738">+Nombre string</text>
+<text x="60" y="1009" fill="#594738">+EsAdmin bool</text>
+<line x1="50" y1="1019" x2="350" y2="1019" stroke="#594738"/>
+<rect x="670" y="920" width="580" height="206" fill="#fff" stroke="#594738" stroke-width="1.5"/>
+<rect x="670" y="920" width="580" height="30" fill="#E8DDCC" stroke="#594738" stroke-width="1.5"/>
+<text x="960.0" y="940" text-anchor="middle" font-weight="bold" font-size="14" fill="#594738">Video</text>
+<text x="680" y="971" fill="#594738">+ID string</text>
+<text x="680" y="990" fill="#594738">+Titulo string</text>
+<text x="680" y="1009" fill="#594738">+PesoMB float64</text>
+<text x="680" y="1028" fill="#9B3F2B">+Categoria string</text>
+<text x="680" y="1047" fill="#9B3F2B">+Descripcion string</text>
+<text x="680" y="1066" fill="#9B3F2B">+Duracion float64</text>
+<text x="680" y="1085" fill="#9B3F2B">+SubidoPor string</text>
+<text x="680" y="1104" fill="#9B3F2B">+Fecha time.Time</text>
+<line x1="670" y1="1114" x2="1250" y2="1114" stroke="#594738"/>
+<line x1="300" y1="230" x2="300" y2="171" stroke="#594738" stroke-width="1.5" stroke-dasharray="7,5" marker-end="url(#triangulo)"/>
+<text x="310" y="204.5" font-size="11" fill="#4A3F36">implementa</text>
+<line x1="550" y1="350" x2="670" y2="350" stroke="#594738" stroke-width="1.5" marker-end="url(#flecha)"/>
+<text x="610.0" y="328" text-anchor="middle" font-size="11" fill="#4A3F36">se conecta (HTTP)</text>
+<text x="558" y="344" font-size="12" font-weight="bold" fill="#594738">0..*</text>
+<text x="662" y="344" text-anchor="end" font-size="12" font-weight="bold" fill="#594738">1</text>
+<line x1="200" y1="626" x2="200" y2="920" stroke="#594738" stroke-width="1.5" marker-start="url(#romboLleno)"/>
+<text x="210" y="777.0" font-size="11" fill="#4A3F36">tiene</text>
+<text x="192" y="660" text-anchor="end" font-size="12" font-weight="bold" fill="#594738">1</text>
+<text x="192" y="912" text-anchor="end" font-size="12" font-weight="bold" fill="#594738">1</text>
+<line x1="960" y1="494" x2="960" y2="590" stroke="#594738" stroke-width="1.5" marker-start="url(#romboLleno)"/>
+<text x="970" y="546.0" font-size="11" fill="#4A3F36">tiene</text>
+<text x="952" y="528" text-anchor="end" font-size="12" font-weight="bold" fill="#594738">1</text>
+<text x="952" y="582" text-anchor="end" font-size="12" font-weight="bold" fill="#594738">1</text>
+<line x1="960" y1="796" x2="960" y2="920" stroke="#594738" stroke-width="1.5" marker-start="url(#romboVacio)"/>
+<text x="970" y="862.0" font-size="11" fill="#4A3F36">guarda</text>
+<text x="952" y="830" text-anchor="end" font-size="12" font-weight="bold" fill="#594738">1</text>
+<text x="952" y="912" text-anchor="end" font-size="12" font-weight="bold" fill="#594738">0..*</text>
+<rect x="20" y="1170" width="1260" height="150" rx="6" fill="#F4EFE6" stroke="#9A8F84" stroke-dasharray="5,4"/>
+<text x="32" y="1188" font-style="italic" fill="#6B6158">paquetes de apoyo (nuevos respecto a la Fase 3); los usa el Servidor, salvo config, que también usa el Cliente</text>
+<rect x="32" y="1200" width="196" height="96" fill="#fff" stroke="#9B3F2B" stroke-width="1.3"/>
+<text x="130.0" y="1218" text-anchor="middle" font-weight="bold" fill="#9B3F2B">«paquete» auth</text>
+<text x="42" y="1240" font-size="11" fill="#9B3F2B">Validador (interfaz)</text>
+<text x="42" y="1257" font-size="11" fill="#9B3F2B">ClienteHTTP.Validar</text>
+<text x="42" y="1274" font-size="11" fill="#9B3F2B">ConSesion</text>
+<rect x="238" y="1200" width="196" height="96" fill="#fff" stroke="#9B3F2B" stroke-width="1.3"/>
+<text x="336.0" y="1218" text-anchor="middle" font-weight="bold" fill="#9B3F2B">«paquete» progreso</text>
+<text x="248" y="1240" font-size="11" fill="#9B3F2B">Store</text>
+<text x="248" y="1257" font-size="11" fill="#9B3F2B">RegistrarVista</text>
+<text x="248" y="1274" font-size="11" fill="#9B3F2B">Completar</text>
+<rect x="444" y="1200" width="196" height="96" fill="#fff" stroke="#9B3F2B" stroke-width="1.3"/>
+<text x="542.0" y="1218" text-anchor="middle" font-weight="bold" fill="#9B3F2B">«paquete» audit</text>
+<text x="454" y="1240" font-size="11" fill="#9B3F2B">Logger</text>
+<text x="454" y="1257" font-size="11" fill="#9B3F2B">Registrar</text>
+<rect x="650" y="1200" width="196" height="96" fill="#fff" stroke="#9B3F2B" stroke-width="1.3"/>
+<text x="748.0" y="1218" text-anchor="middle" font-weight="bold" fill="#9B3F2B">«paquete» config</text>
+<text x="660" y="1240" font-size="11" fill="#9B3F2B">Servidor, Cliente</text>
+<text x="660" y="1257" font-size="11" fill="#9B3F2B">CargarServidor</text>
+<text x="660" y="1274" font-size="11" fill="#9B3F2B">CargarCliente</text>
+<rect x="856" y="1200" width="196" height="96" fill="#fff" stroke="#9B3F2B" stroke-width="1.3"/>
+<text x="954.0" y="1218" text-anchor="middle" font-weight="bold" fill="#9B3F2B">«paquete» web</text>
+<text x="866" y="1240" font-size="11" fill="#9B3F2B">Estaticos()</text>
+<text x="866" y="1257" font-size="11" fill="#9B3F2B">(index.html, app.js)</text>
+<rect x="1062" y="1200" width="196" height="96" fill="#fff" stroke="#9B3F2B" stroke-width="1.3"/>
+<text x="1160.0" y="1218" text-anchor="middle" font-weight="bold" fill="#9B3F2B">«paquete» xlsx</text>
+<text x="1072" y="1240" font-size="11" fill="#9B3F2B">Hoja, Celda</text>
+<text x="1072" y="1257" font-size="11" fill="#9B3F2B">Escribir</text>
+<text x="40" y="1364" font-weight="bold" fill="#9B3F2B">Rojo = cambió o es nuevo respecto al diagrama de la Fase 3.</text>
+<text x="520" y="1364" fill="#6B6158">+ público, - privado. Multiplicidad en cada asociación; la realización (implementa) no lleva multiplicidad.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxODMyNTNjMi04OTZjLTRlOTEtYTg2ZC02MTYwNDcwZTA5ZWUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaED4a43sVWBcgbVKF0fYIJ4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxM2ViOTYxZS0xNjU2LTQ2YjItODQxNS05ZTU3M2E4ZWUyMDNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoq6NkRlzZ0XBPE6I4OZpC+QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg3vOs5KXU7KyF9FXVuKCknkJB3BSfYl0F7Jc/jqE3ZAakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEppToIX3Lm6/VMlvrkgvX0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPK6EEh2D7nV2cSyNGBoqajQxH7jsysMUwSEnV8g036wZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTHyZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjE4MzI1M2MyLTg5NmMtNGU5MS1hODZkLTYxNjA0NzBlMDllZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjEyNmVhOTc1LTk0ZmYtNDAzZC1hNTE2LTk0MDgwMzFlMjgwOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDe86zkpdTsrIX0VdW4oKSeQkHcFJ9iXQXslz+OoTdkBqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggwtioA6AWCdKAfu4F7lNrZcu0Gx/fDnrDdOASuwRnpyWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggE+HN/soJ02BN5HsSVKHLv0Tl3BMRcWLdPjUc+Nwpx5l0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEuicn1ThKVOmnGoc/d1HWnkoV9EFga9L56V6Y8Y2+vJFOUn89lpRLfBhVw8Uhu/4i+PLggl5hVgWy0W7wZ+q/o=</c2pa:manifest></metadata></svg>

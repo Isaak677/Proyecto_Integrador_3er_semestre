@@ -13,7 +13,9 @@ Diagrama actualizado: `diagrama_clases.png` (imagen para el PDF), `diagrama_clas
 | `Servidor` | `internal/servidor` | `servidor.go` | Sí, con cambios en `AtenderPeticion` |
 | `Listado` | `internal/servidor` | `listado.go` | Sí, con cambios en 2 métodos |
 
-Relaciones: `Cliente` implementa `AccionesVideo` (`var _ AccionesVideo = (*Cliente)(nil)` en `cliente.go`); `Cliente` tiene un `Usuario` (campo `usuarioActual`); `Servidor` tiene un `Listado` (campo `baseDeVideos`); `Listado` guarda `Video` (campo `videosGuardados`); `Cliente` se conecta al `Servidor` por HTTP.
+Relaciones (con multiplicidad, observación de la Fase 2): `Cliente` implementa `AccionesVideo` (`var _ AccionesVideo = (*Cliente)(nil)` en `cliente.go`); `Cliente` tiene un `Usuario` (campo `usuarioActual`); `Servidor` tiene un `Listado` (campo `baseDeVideos`); `Listado` guarda `Video` (campo `videosGuardados`); `Cliente` se conecta al `Servidor` por HTTP. Multiplicidad: se conecta 0..* a 1; Cliente–Usuario 1 a 1; Servidor–Listado 1 a 1; Listado–Video 1 a 0..*. La realización (implementa) no lleva multiplicidad.
+
+El diagrama muestra todos los campos de `Cliente`, `Servidor` y `Listado`, también los privados (`conexion`, `alMedir`, `maxBytes`, `interfaz`, `reloj`, `rutas`, `unaVez`, `mu`, `dir`), y los métodos privados de `Servidor` que aparecen en la tabla de pruebas (`coleccion`, `elemento`, `subir`, `eliminar`, `completar`, `exigirAdmin`).
 
 ## 2. Cambios al programar (qué cambió y por qué)
 
@@ -31,6 +33,7 @@ Relaciones: `Cliente` implementa `AccionesVideo` (`var _ AccionesVideo = (*Clien
 | 10 | — | `Cliente.VerInfo`, `Eliminar`, `CerrarSesion`, `Usuario`; `Listado.Listar`, `Eliminar` | Completan la gestión de videos (consultar un video, eliminarlo, cerrar la sesión en el servicio de autenticación). |
 | 11 | — | Paquetes `auth`, `progreso`, `audit`, `config`, `web`, `xlsx` | Tareas de apoyo, cada una en su paquete: validar la sesión con FastAPI, seguimiento de capacitaciones, registro de eventos, variables de entorno, página web y reporte en Excel. |
 | 12 | Solo cliente de consola | Se agrega una interfaz web servida por el mismo servidor | Facilita el uso a personas sin conocimientos técnicos (RNF-05). La página inicia sesión directo contra FastAPI; el servidor Go nunca recibe la contraseña. |
+| 13 | — | `Servidor`: `avance`, `usuarios`, `registro`, `validador`, `maxBytes`, `interfaz`; `Cliente`: `urlAuth`, `token`, `conexion`, `alMedir` | `validador` consulta a FastAPI si el token es válido; `registro` escribe `video.log`; `avance` guarda quién completó cada video; `usuarios` trae la lista de empleados para los reportes; `maxBytes` limita la subida; `interfaz` sirve la página web; `urlAuth` es la dirección de FastAPI; `token` guarda la sesión solo en memoria; `conexion` es el cliente HTTP con tiempo de espera; `alMedir` anota cada tiempo en `metricas.csv`. |
 
 ## 3. Dónde se cumple cada operación (para la tabla de pruebas del PDF)
 
