@@ -1,0 +1,8 @@
+video.log
+metricas.csv
+descargas/
+datos/videos.json
+datos/videos/v-*.mp4
+*.exe
+datos/progreso.json
+.env

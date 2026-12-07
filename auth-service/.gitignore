@@ -1,0 +1,8 @@
+# Secretos y datos locales: NUNCA se suben al repositorio
+claves.json
+auth.db
+auth.log
+__pycache__/
+.pytest_cache/
+venv/
+.env
