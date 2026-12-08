@@ -1,7 +1,7 @@
 # Proyecto Integrador, tercer nivel: gestión de videos de capacitación
 Plataforma Empresarial Distribuida - Gestión de videos de Capacitación
 
-Universidad Internacional del Ecuador (UIDE), Ingeniería en Sistemas de la Información. Componente: Programación Orientada a Objetos (POO), Grupo 1.
+Universidad Internacional del Ecuador (UIDE), Ingeniería en Sistemas de la Información.  Materia: Programación Orientada a Objetos (POO), Grupo 1.
 
 ## Equipo de Trabajo
 * Nicolás Villacrés
