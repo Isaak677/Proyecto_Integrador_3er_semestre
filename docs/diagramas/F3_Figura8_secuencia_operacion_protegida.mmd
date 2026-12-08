@@ -1,0 +1,31 @@
+%% Fase 3, Figura 8: secuencia de una operación protegida (diseño de la Fase 3).
+%% Editable en https://mermaid.live
+sequenceDiagram
+    actor U as Usuario
+    participant C as Cliente Go (Equipo 1)
+    participant S as Servidor Go (Equipo 2)
+    participant F as Servicio FastAPI (Equipo 3)
+    U->>C: 1. Elige «Ver capacitaciones»
+    C->>S: 2. GET /capacitaciones (Authorization: Bearer token)
+    alt sin token
+        S-->>C: 3. 401 «No autorizado» (no consulta a FastAPI)
+        C-->>U: 4. Muestra el error
+    else con token
+        S->>F: 3. POST /auth/validar {token} (espera máx. 5 s)
+        Note over S,F: FastAPI valida el token y renueva los 30 min. El servidor aplica la respuesta y comprueba el rol. El cliente nunca decide.
+        alt sesión válida
+            F-->>S: 4. 200 {usuario, rol, vigente}
+            S->>S: 5. VerificarRol (rol insuficiente: 403)
+            S->>S: 6. Ejecuta la operación y la anota
+            S-->>C: 7. 200 [lista en JSON]
+            C-->>U: 8. Muestra la lista
+        else sesión vencida o token alterado
+            F-->>S: 4. 401 {motivo: vencida | invalida}
+            S-->>C: 5. 401 «Sesión vencida, inicie sesión de nuevo»
+            C-->>U: 6. Pide iniciar sesión otra vez
+        else FastAPI sin respuesta en 5 s
+            S->>S: 4. Vence la espera: no se ejecuta nada
+            S-->>C: 5. 503 «Autenticación no disponible»
+            C-->>U: 6. Muestra el error
+        end
+    end

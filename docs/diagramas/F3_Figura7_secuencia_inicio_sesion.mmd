@@ -1,0 +1,26 @@
+%% Fase 3, Figura 7: secuencia del inicio de sesión (diseño de la Fase 3).
+%% Editable en https://mermaid.live
+sequenceDiagram
+    actor U as Usuario
+    participant C as Cliente Go (Equipo 1)
+    participant S as Servidor Go (Equipo 2)
+    participant F as Servicio FastAPI (Equipo 3)
+    U->>C: 1. Ingresa usuario y contraseña
+    C->>C: 2. Comprueba que no haya campos vacíos
+    C->>S: 3. POST /login {usuario, clave} (HTTP + JSON)
+    S->>F: 4. POST /auth/login {usuario, clave} (espera máx. 5 s)
+    Note over S,F: El servidor Go solo reenvía la contraseña a FastAPI: no la guarda ni la escribe en el registro (RNF-03)
+    alt credenciales correctas
+        F-->>S: 5. 200 {token, rol, vence}
+        S-->>C: 6. 200 {token, rol}
+        C->>C: 7. Guarda el token (Sesion) en memoria
+        C-->>U: 8. Muestra el menú según el rol
+    else contraseña incorrecta
+        F-->>S: 5. 401 credenciales inválidas
+        S-->>C: 6. 401 «Credenciales incorrectas»
+        C-->>U: 7. Muestra el error y deja reintentar
+    else FastAPI sin respuesta en 5 s
+        S->>S: 5. Vence la espera de 5 s
+        S-->>C: 6. 503 «Autenticación no disponible»
+        C-->>U: 7. Muestra el error (no se crea sesión)
+    end

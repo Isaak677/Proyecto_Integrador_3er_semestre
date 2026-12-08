@@ -1,0 +1,33 @@
+%% Fase 4: secuencia del inicio de sesión tal como quedó programada.
+%% Cambio respecto a la Fase 3: el cliente inicia sesión directo contra FastAPI; el servidor Go nunca recibe la contraseña.
+%% Editable en https://mermaid.live
+sequenceDiagram
+    actor U as Usuario
+    participant C as Cliente Go (cliente.go)
+    participant F as Servicio FastAPI
+    participant S as Servidor Go (servidor.go)
+    U->>C: 1. Ingresa usuario, contraseña y código TOTP (solo administradores)
+    C->>F: 2. POST /auth/login {usuario, clave, codigo}
+    alt credenciales correctas
+        F-->>C: 3. 200 {token, rol, vence}
+        C->>C: 4. Guarda el token solo en memoria
+        C-->>U: 5. Muestra el menú según el rol
+        U->>C: 6. Elige una operación
+        C->>S: 7. Petición con Authorization: Bearer token (sin contraseña)
+        S->>F: 8. POST /auth/validar {token} (auth.ConSesion)
+        alt sesión válida
+            F-->>S: 9. 200 {usuario, rol}
+            S-->>C: 10. 200, 403 si el rol no alcanza (exigirAdmin)
+        else sesión vencida o inválida
+            F-->>S: 9. 401
+            S-->>C: 10. 401 «Sesión inválida o vencida»
+        else FastAPI caído
+            S-->>C: 9. 503 «Servicio de autenticación no disponible»
+        end
+        C-->>U: 11. Muestra el resultado y vuelve al menú
+    else credenciales incorrectas
+        F-->>C: 3. 401 «Credenciales inválidas»
+        C-->>U: 4. Muestra el aviso y deja reintentar
+    else FastAPI caído
+        C-->>U: 3. «No se pudo conectar con el servicio de inicio de sesión» (no se cierra)
+    end
