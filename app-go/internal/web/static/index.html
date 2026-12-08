@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videos de capacitación</title>
+  <meta name="auth-url" content="{{AUTH_URL}}">
+  <link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+  <a id="saltar" class="saltar" href="#contenido-login">Saltar al contenido</a>
+
+  <!-- Iconos (se usan junto a un texto, nunca solos) -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="7" y1="3" x2="7" y2="21"/><line x1="17" y1="3" x2="17" y2="21"/><line x1="2" y1="12" x2="22" y2="12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></symbol>
+  </svg>
+
+  <noscript><p class="aviso-caja error">Esta página necesita JavaScript para funcionar. Actívelo en su navegador.</p></noscript>
+
+  <!-- ============ PANTALLA 1: ENTRAR ============ -->
+  <div id="vista-login" class="centro">
+    <main id="contenido-login" tabindex="-1" class="tarjeta tarjeta-login">
+      <div class="marca">
+        <span class="marca-icono"><svg class="icono" aria-hidden="true"><use href="#i-film"/></svg></span>
+        <span class="marca-texto">Videos de capacitación</span>
+      </div>
+      <h1 id="titulo-login">Bienvenido</h1>
+      <p class="explica">Escriba sus datos para ver y descargar los videos de la empresa.</p>
+
+      <div id="msg-login" role="status"></div>
+
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="usuario">Su usuario</label>
+          <input id="usuario" autocomplete="username" maxlength="32" placeholder="Ej.: maria.lopez" aria-describedby="ayuda-usuario">
+          <p id="ayuda-usuario" class="ayuda">Es el nombre que le entregó el administrador.</p>
+        </div>
+
+        <div class="campo">
+          <label for="clave">Su contraseña</label>
+          <div class="con-boton">
+            <input id="clave" type="password" autocomplete="current-password" maxlength="128" aria-describedby="ayuda-clave">
+            <button id="ver-clave" type="button" class="btn secundario" aria-pressed="false">Mostrar</button>
+          </div>
+          <p id="ayuda-clave" class="ayuda">Escríbala tal como la creó. Pulse «Mostrar» si quiere ver lo que escribe.</p>
+        </div>
+
+        <div class="campo campo-check">
+          <input id="es-admin" type="checkbox">
+          <label for="es-admin">Soy administrador</label>
+        </div>
+
+        <div id="grupo-codigo" class="campo" hidden>
+          <label for="codigo">Código de verificación</label>
+          <input id="codigo" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Ej.: 123456" aria-describedby="ayuda-codigo">
+          <p id="ayuda-codigo" class="ayuda">Abra la aplicación de verificación de su teléfono (por ejemplo, Google Authenticator) y escriba los 6 números que aparecen.</p>
+        </div>
+
+        <div id="error-login" role="alert"></div>
+        <button id="btn-entrar" type="submit" class="btn primario grande">Entrar</button>
+      </form>
+
+      <p class="nota">¿Olvidó su contraseña o no tiene usuario? Pida ayuda al administrador.</p>
+    </main>
+  </div>
+
+  <!-- ============ APLICACIÓN ============ -->
+  <div id="vista-app" class="app" hidden>
+    <aside class="lateral">
+      <div class="marca">
+        <span class="marca-icono"><svg class="icono" aria-hidden="true"><use href="#i-film"/></svg></span>
+        <span class="marca-texto">Videos de capacitación</span>
+      </div>
+
+      <nav aria-label="Menú principal">
+        <button id="nav-videos" type="button" class="nav-item" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-play"/></svg><span>Mis videos</span></button>
+        <button id="nav-subir" type="button" class="nav-item" hidden><svg class="icono" aria-hidden="true"><use href="#i-upload"/></svg><span>Subir un video</span></button>
+        <button id="nav-resultados" type="button" class="nav-item" hidden><svg class="icono" aria-hidden="true"><use href="#i-chart"/></svg><span>Resultados</span></button>
+      </nav>
+
+      <div class="usuario">
+        <svg class="icono grande-i" aria-hidden="true"><use href="#i-user"/></svg>
+        <div>
+          <p class="usuario-nombre" id="quien-nombre"></p>
+          <p class="usuario-rol" id="quien-rol"></p>
+        </div>
+      </div>
+      <button id="salir" type="button" class="btn secundario bloque"><svg class="icono" aria-hidden="true"><use href="#i-logout"/></svg><span>Cerrar sesión</span></button>
+    </aside>
+
+    <main id="contenido-app" tabindex="-1">
+      <div id="aviso" role="status"></div>
+
+      <!-- Pantalla: Mis videos -->
+      <section id="pantalla-videos" aria-labelledby="titulo-videos">
+        <header class="encabezado">
+          <h2 id="titulo-videos" tabindex="-1">Mis videos</h2>
+          <p id="explica-videos" class="explica">Aquí están los videos de capacitación de la empresa. Puede mirarlos en pantalla o guardarlos en su equipo.</p>
+          <p class="paso" id="paso-videos"><strong>Siguiente paso:</strong> pulse «Ver video» en el que quiera mirar.</p>
+        </header>
+
+        <section id="avance" class="tarjeta avance" aria-labelledby="t-avance" hidden>
+          <h3 id="t-avance">Su avance en las capacitaciones</h3>
+          <p id="avance-texto"></p>
+          <progress id="avance-barra" max="1" value="0" aria-labelledby="t-avance"></progress>
+        </section>
+
+        <section id="reproductor" class="tarjeta" aria-labelledby="titulo-video" hidden>
+          <div class="reproductor-cab">
+            <h3 id="titulo-video" tabindex="-1"></h3>
+            <button id="cerrar-video" type="button" class="btn secundario"><span>Cerrar video</span></button>
+          </div>
+          <p id="estado-video" class="estado-video" role="status"></p>
+          <video id="video" controls preload="metadata"></video>
+          <p class="ayuda">Si prefiere guardarlo en su equipo, pulse «Descargar» en la lista de abajo.</p>
+        </section>
+
+        <div class="barra-lista">
+          <div id="chips" class="chips" role="group" aria-label="Filtrar por categoría"></div>
+          <button id="actualizar" type="button" class="btn secundario"><svg class="icono" aria-hidden="true"><use href="#i-refresh"/></svg><span>Actualizar lista</span></button>
+        </div>
+        <p id="conteo" class="ayuda" role="status"></p>
+
+        <div id="lista" class="rejilla"></div>
+        <div id="vacio" class="tarjeta vacio" hidden>
+          <svg class="icono enorme" aria-hidden="true"><use href="#i-film"/></svg>
+          <p id="vacio-texto"></p>
+        </div>
+      </section>
+
+      <!-- Pantalla: Subir un video (solo administrador) -->
+      <section id="pantalla-subir" aria-labelledby="titulo-subir" hidden>
+        <header class="encabezado">
+          <h2 id="titulo-subir" tabindex="-1">Subir un video</h2>
+          <p class="explica">Agregue un video nuevo para que todos los empleados puedan verlo. Solo necesita elegir el archivo y ponerle un título.</p>
+          <p class="paso" id="paso-subir" role="status"></p>
+        </header>
+
+        <form id="form-subida" class="tarjeta" novalidate>
+          <fieldset>
+            <legend><span class="num">1</span> Elija el video</legend>
+            <div class="campo">
+              <label for="archivo">Archivo del video <span class="oblig">(obligatorio)</span></label>
+              <input id="archivo" name="archivo" type="file" accept=".mp4,video/mp4" aria-describedby="ayuda-archivo err-archivo">
+              <p id="ayuda-archivo" class="ayuda">Debe ser un video en formato MP4. Pulse «Elegir archivo» y búsquelo en su equipo.</p>
+              <p id="archivo-info" class="ayuda"></p>
+              <p id="err-archivo" class="error-campo" hidden></p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="num">2</span> Cuéntenos de qué trata</legend>
+            <div class="campo">
+              <label for="titulo">Título <span class="oblig">(obligatorio)</span></label>
+              <input id="titulo" name="titulo" maxlength="100" placeholder="Ej.: Normas de seguridad en el taller" aria-describedby="ayuda-titulo err-titulo">
+              <p id="ayuda-titulo" class="ayuda">Un nombre corto que permita reconocer el video.</p>
+              <p id="err-titulo" class="error-campo" hidden></p>
+            </div>
+            <div class="campo">
+              <label for="categoria">Categoría <span class="opcional">(opcional)</span></label>
+              <input id="categoria" name="categoria" maxlength="40" list="lista-categorias" placeholder="Ej.: seguridad" aria-describedby="ayuda-categoria">
+              <datalist id="lista-categorias"></datalist>
+              <p id="ayuda-categoria" class="ayuda">Sirve para agrupar videos parecidos. Si la deja vacía se guardará como «general».</p>
+            </div>
+            <div class="campo">
+              <label for="descripcion">Descripción <span class="opcional">(opcional)</span></label>
+              <textarea id="descripcion" name="descripcion" rows="3" maxlength="500" placeholder="Ej.: Video para el personal nuevo sobre el uso de equipos de protección." aria-describedby="ayuda-descripcion"></textarea>
+              <p id="ayuda-descripcion" class="ayuda">Explique en una o dos frases qué se aprende en el video.</p>
+            </div>
+          </fieldset>
+
+          <div class="acciones">
+            <button id="btn-subir" type="submit" class="btn primario grande"><svg class="icono" aria-hidden="true"><use href="#i-upload"/></svg><span>Subir video</span></button>
+            <button id="cancelar-subida" type="button" class="btn secundario grande"><span>Cancelar y volver</span></button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Pantalla: Resultados de capacitación (solo administrador) -->
+      <section id="pantalla-resultados" aria-labelledby="titulo-resultados" hidden>
+        <header class="encabezado">
+          <h2 id="titulo-resultados" tabindex="-1">Resultados de capacitación</h2>
+          <p class="explica">Aquí ve, empleado por empleado, quién ya completó las capacitaciones, quién las empezó y quién todavía no las ha visto.</p>
+          <p class="paso"><strong>Siguiente paso:</strong> revise los pendientes (aparecen primero) o descargue el reporte en Excel.</p>
+        </header>
+        <div class="acciones">
+          <a id="descargar-reporte" class="btn primario" href="/reportes/capacitacion.xlsx" download><svg class="icono" aria-hidden="true"><use href="#i-download"/></svg><span>Descargar reporte en Excel</span></a>
+          <button id="actualizar-resultados" type="button" class="btn secundario"><svg class="icono" aria-hidden="true"><use href="#i-refresh"/></svg><span>Actualizar resultados</span></button>
+        </div>
+        <p class="ayuda">El Excel trae 4 hojas: resumen, avance por persona, detalle con fechas y lista de pendientes. <a id="descargar-csv" href="/reportes/capacitacion.csv" download>Datos sin formato (CSV)</a> para análisis estadístico.</p>
+        <p id="resumen-resultados" class="ayuda resumen" role="status"></p>
+        <div id="cifras-resumen" class="cifras-grandes"></div>
+
+        <div class="selector" role="group" aria-label="Forma de ver los resultados">
+          <button id="ver-personas" type="button" class="chip" aria-pressed="true">Ver por persona</button>
+          <button id="ver-videos" type="button" class="chip" aria-pressed="false">Ver por video</button>
+        </div>
+
+        <div id="res-personas">
+          <div id="filtro-estado" class="chips" role="group" aria-label="Filtrar por estado"></div>
+          <div class="tabla-res">
+            <table id="tabla-personas">
+              <caption class="solo-lector">Avance de cada empleado en las capacitaciones</caption>
+              <thead><tr><th scope="col">Empleado</th><th scope="col">Estado</th><th scope="col">Avance</th><th scope="col">Detalle por video</th></tr></thead>
+              <tbody id="cuerpo-personas"></tbody>
+            </table>
+          </div>
+          <p id="vacio-personas" class="tarjeta vacio" hidden></p>
+        </div>
+        <div id="res-videos" class="rejilla" hidden></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Confirmación antes de eliminar -->
+  <dialog id="dlg-eliminar" aria-labelledby="dlg-titulo">
+    <form method="dialog">
+      <h2 id="dlg-titulo">¿Eliminar este video?</h2>
+      <p>Se eliminará «<strong id="dlg-titulo-video"></strong>» para todos los usuarios. <strong>Esta acción no se puede deshacer.</strong></p>
+      <div class="acciones">
+        <button value="no" class="btn secundario grande" autofocus>No, volver</button>
+        <button value="si" class="btn peligro grande">Sí, eliminar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
