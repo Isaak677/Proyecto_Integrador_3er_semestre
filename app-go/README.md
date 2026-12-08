@@ -58,7 +58,7 @@ Además, `GET /videos` y `GET /videos/{id}/info` incluyen `peso_mb`, `duracion_s
   El menú «Resultados» muestra, **empleado por empleado**, quién completó todo, quién está en progreso y quién aún no empieza (los pendientes primero), con filtros y qué video le falta a cada uno; también se puede ver «por video» con los nombres de cada grupo.
 - **Reporte en Excel** (`Descargar reporte en Excel`): 4 hojas con formato. **Resumen** (cifras y resultados por video), **Por persona** (una fila por empleado y una columna por video, con colores: verde completó, amarillo en progreso, rojo pendiente), **Detalle** (empleado × video con fechas y tiempo hasta completar, con filtros) y **Pendientes** (lista corta para dar seguimiento). Los empleados y los pendientes salen de `GET /auth/usuarios` del servicio FastAPI (requiere la versión actual de `auth-service`); si no está disponible, el reporte funciona igual pero sin esa columna.
 - **Cómo se decide que un video está «completado»:** el servidor registra cuándo el usuario empezó a verlo y solo acepta completarlo si desde entonces ya transcurrió al menos el 90 % de la duración real del video (leída de la cabecera del MP4). Así no basta con saltar al final del video ni con llamar al servidor sin verlo.
-  **Limitación (declárenla en el informe):** el sistema no puede comprobar que la persona estuviera mirando la pantalla; solo garantiza que pasó el tiempo y que el reproductor llegó al final. Para una verificación más fuerte habría que agregar preguntas al final del video.
+  **Limitación:** el sistema no puede comprobar que la persona estuviera mirando la pantalla; solo garantiza que pasó el tiempo y que el reproductor llegó al final. Para una verificación más fuerte habría que agregar preguntas al final del video.
 - Los datos (`datos/progreso.json`, fechas de inicio y de finalización) sirven como fuente real para el análisis estadístico, por ejemplo el tiempo promedio hasta completar.
 
 Sin sesión o con token inválido → 401. Servicio de autenticación caído → 503. El rol enviado por el cliente (`X-Rol`) se ignora y se registra como `ROL_ENVIADO_IGNORADO`.
@@ -77,14 +77,38 @@ Las subidas se validan: se comprueba la firma MP4 (`ftyp`), el tamaño máximo y
 | `SERVIDOR_URL` | `http://127.0.0.1:9000` | Dónde está el servidor (cliente). **Cámbienla por la IP del servidor en la otra sede** |
 | `DESCARGAS_DIR` | `descargas` | Carpeta donde el cliente de consola guarda los videos descargados |
 
+## Usuarios de prueba
+La base de usuarios (`auth.db`) no está en el repositorio, así que tras clonar hay que crear las cuentas una vez, en la carpeta `auth-service`:
+```
+pip install -r requirements.txt
+python crear_usuario.py emp_prueba empleado
+python crear_usuario.py admin_prueba administrador
+```
+| Usuario | Rol | Qué puede hacer |
+|---|---|---|
+| `emp_prueba` | empleado | Ver el listado, ver y descargar videos, registrar su avance |
+| `admin_prueba` | administrador | Todo lo anterior salvo registrar avance, y además publicar y eliminar videos y ver los reportes |
+
+La contraseña la elige quien crea la cuenta (mínimo 12 caracteres, se escribe sin verse) y no se guarda en el repositorio. Al crear `admin_prueba` el programa muestra un secreto TOTP: agréguenlo a una app autenticadora (Google Authenticator, Authy), porque al iniciar sesión el administrador debe escribir el código de 6 dígitos que muestra.
+
 ## Ejecutar (PowerShell)
 1. Terminal 1, carpeta `auth-service`: `$env:AUTH_COOKIE_SECURE="0"; python -m uvicorn main:app --port 8000`
 2. Terminal 2, carpeta `app-go`: `go run ./cmd/servidor`
    Para exponerlo en la red: `$env:BIND_ADDR="10.10.X.Y"; go run ./cmd/servidor`
 3. Terminal 3, carpeta `app-go` (puede ser otra máquina): `$env:SERVIDOR_URL="http://10.10.X.Y:9000"; $env:AUTH_URL="http://10.10.A.B:8000"; go run ./cmd/cliente`
-   El cliente pide usuario, contraseña y, si es administrador, el código TOTP. **La contraseña se ve al escribirla** (la biblioteca estándar no lo evita): no capturen ese paso.
+   El cliente pide usuario, contraseña y, si es administrador, el código TOTP. En el cliente de consola **la contraseña se ve al escribirla** (la biblioteca estándar de Go no puede ocultarla); la interfaz web sí la oculta.
 
-El cliente guarda en `metricas.csv` (`fecha,operacion,codigo,ms`) el tiempo de cada operación: úsenlo como datos para RNF-01 y el análisis estadístico (repitan cada operación, por ejemplo 30 veces, desde la misma sede y desde la otra).
+**Ejemplo en dos equipos (el de la Fase 4).** Equipo A (192.168.100.7) ejecuta FastAPI y el servidor; Equipo B (192.168.100.5) ejecuta el cliente. Cambien las IP por las de su red:
+```
+# Equipo A, carpeta auth-service
+python -m uvicorn main:app --host 192.168.100.7 --port 8000
+# Equipo A, carpeta app-go
+$env:BIND_ADDR="192.168.100.7"; $env:AUTH_URL="http://192.168.100.7:8000"; go run ./cmd/servidor
+# Equipo B, carpeta app-go
+$env:SERVIDOR_URL="http://192.168.100.7:9000"; $env:AUTH_URL="http://192.168.100.7:8000"; go run ./cmd/cliente
+```
+
+El cliente guarda en `metricas.csv` (`fecha,operacion,codigo,ms`) el tiempo de cada operación; es la fuente de los tiempos medidos para RNF-01 y para el análisis estadístico.
 El token solo vive en memoria; al salir se invalida con `/auth/logout`.
 
 ## Pruebas
@@ -96,5 +120,23 @@ Cubren: que el servidor no maneja contraseñas (ruta eliminada y código revisad
 ## Eventos en `video.log`
 `VIDEO_COMPLETADO`, `VIDEO_COMPLETAR_RECHAZADO`, `REPORTE_CONSULTADO`, `VIDEO_LISTADO`, `VIDEO_CONSULTA`, `VIDEO_DESCARGA`, `VIDEO_SUBIDA`, `VIDEO_ELIMINADO`, `VIDEO_NO_ENCONTRADO`, `VIDEO_SUBIDA_RECHAZADA`, `ACCESO_DENEGADO`, `ROL_ENVIADO_IGNORADO`. Nunca se registran contraseñas ni tokens.
 
-## Créditos y uso de IA
-Completar según la declaración del equipo (el código de esta carpeta fue generado con asistencia de IA y revisado por el equipo).
+## Autores, licencia y créditos
+**Autores (Grupo 1, UIDE, Ingeniería en Sistemas de la Información):** Nicolás Villacrés, Isaak Romero y Henry Quijia. Docente: Ing. María del Carmen Salazar Torres.
+
+**Licencia:** MIT (archivo [`LICENSE`](../LICENSE) en la raíz del repositorio).
+
+**Librerías.**
+- Servidor y cliente (`app-go`): solo la biblioteca estándar de Go; no hay dependencias externas (`go.mod` no lista ninguna).
+- Servicio de autenticación (`auth-service`, Python): FastAPI, Uvicorn, argon2-cffi (hash de contraseñas), PyOTP (código TOTP), PyJWT (tokens) y cryptography (cifrado del secreto TOTP). Para las pruebas: pytest y httpx. Las versiones mínimas están en `auth-service/requirements.txt`.
+- Diagramas: draw.io (clases) y Mermaid (secuencia).
+
+**Uso de IA.** Usamos Claude como guía y apoyo para realizar el trabajo: para orientarnos, resolver dudas y revisar ideas, y también para escribir algunas partes del código. El equipo probó y revisó el programa, pero somos estudiantes  y no conocemos a profundidad estos temas, así que puede tener errores o mejoras pendientes.
+
+## Fase 4
+El informe de la Fase 4 está en [`docs/Fase4_POO_Grupo1.pdf`](../docs/Fase4_POO_Grupo1.pdf). Contiene:
+- Respuesta a las observaciones de las Fases 1, 2 y 3.
+- Cambios al programar respecto al diseño y diagrama de clases corregido.
+- Ejecución en dos equipos.
+- Resultados de las pruebas funcionales y de autenticación.
+- Mediciones de los requisitos no funcionales (RNF-01 a RNF-07).
+- Ejecución en un equipo limpio y bitácora de un punto crítico.
