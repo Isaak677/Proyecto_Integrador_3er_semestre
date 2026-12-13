@@ -142,7 +142,7 @@ function amable(e, contexto) {
   if (e.status === 413) return "El video es demasiado pesado. Elija un archivo más pequeño.";
   if (e.status === 400 && contexto === "subida") return "No se pudo subir el video. Compruebe que sea un archivo MP4 y que no sea demasiado pesado (normalmente hasta 50 MB).";
   if (e.status === 404) return "Ese video ya no existe. Pulse «Actualizar lista» para ver los videos actuales.";
-  if (e.status >= 500) return "Algo salió mal en el servidor. Intente de nuevo en unos minutos; si sigue igual, avise al área de soporte.";
+  if (e.status === 503) return "El servicio de inicio de sesión no está disponible en este momento. Intente de nuevo en unos minutos o avise al área de soporte.";
   return "No se pudo completar la acción. Intente de nuevo.";
 }
 
