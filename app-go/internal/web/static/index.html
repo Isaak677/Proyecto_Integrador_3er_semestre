@@ -86,7 +86,7 @@
 
       <nav aria-label="Menú principal">
         <button id="nav-videos" type="button" class="nav-item" aria-current="page"><svg class="icono" aria-hidden="true"><use href="#i-play"/></svg><span>Mis videos</span></button>
-        <button id="nav-subir" type="button" class="nav-item" hidden><svg class="icono" aria-hidden="true"><use href="#i-upload"/></svg><span>Subir un video</span></button>
+        <button id="nav-subir" type="button" class="nav-item" hidden><svg class="icono" aria-hidden="true"><use href="#i-upload"/></svg><span>Subir video</span></button>
         <button id="nav-resultados" type="button" class="nav-item" hidden><svg class="icono" aria-hidden="true"><use href="#i-chart"/></svg><span>Resultados</span></button>
       </nav>
 
@@ -140,10 +140,10 @@
         </div>
       </section>
 
-      <!-- Pantalla: Subir un video (solo administrador) -->
+      <!-- Pantalla: Subir video (solo administrador) -->
       <section id="pantalla-subir" aria-labelledby="titulo-subir" hidden>
         <header class="encabezado">
-          <h2 id="titulo-subir" tabindex="-1">Subir un video</h2>
+          <h2 id="titulo-subir" tabindex="-1">Subir video</h2>
           <p class="explica">Agregue un video nuevo para que todos los empleados puedan verlo. Solo necesita elegir el archivo y ponerle un título.</p>
           <p class="paso" id="paso-subir" role="status"></p>
         </header>
@@ -154,7 +154,7 @@
             <div class="campo">
               <label for="archivo">Archivo del video <span class="oblig">(obligatorio)</span></label>
               <input id="archivo" name="archivo" type="file" accept=".mp4,video/mp4" aria-describedby="ayuda-archivo err-archivo">
-              <p id="ayuda-archivo" class="ayuda">Debe ser un video en formato MP4. Pulse «Elegir archivo» y búsquelo en su equipo.</p>
+              <p id="ayuda-archivo" class="ayuda">Debe ser un video en formato MP4. Pulse «Seleccionar archivo» y búsquelo en su equipo.</p>
               <p id="archivo-info" class="ayuda"></p>
               <p id="err-archivo" class="error-campo" hidden></p>
             </div>

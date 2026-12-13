@@ -4,7 +4,7 @@
 const $ = (id) => document.getElementById(id);
 const estado = { rol: "", usuario: "", categorias: [], filtro: "", videoActual: "", porId: {} };
 const ROLES = { administrador: "Administrador", empleado: "Empleado" };
-const TITULOS = { videos: "Mis videos", subir: "Subir un video", resultados: "Resultados de capacitación" };
+const TITULOS = { videos: "Mis videos", subir: "Subir video", resultados: "Resultados de capacitación" };
 const NS = "http://www.w3.org/2000/svg";
 
 /* ---------- utilidades de interfaz ---------- */
@@ -304,7 +304,7 @@ function pintarVideos(videos) {
     $("vacio-texto").textContent = estado.filtro
       ? "No hay videos en la categoría «" + estado.filtro + "». Pulse «Todos» para ver todos los videos."
       : admin
-        ? "Todavía no hay videos. Pulse «Subir un video» en el menú para agregar el primero."
+        ? "Todavía no hay videos. Pulse «Subir video» en el menú para agregar el primero."
         : "Todavía no hay videos. Cuando el administrador suba uno, aparecerá aquí.";
   }
   $("conteo").textContent = videos.length === 0 ? "" : videos.length === 1 ? "Hay 1 video disponible." : "Hay " + videos.length + " videos disponibles.";
@@ -441,7 +441,7 @@ $("form-subida").addEventListener("submit", async (ev) => {
   const archivo = $("archivo").files[0];
   const titulo = $("titulo").value.trim();
   let primero = null;
-  if (!archivo) { errorCampo("archivo", "Falta elegir el video. Pulse «Elegir archivo» y busque un video MP4 en su equipo."); primero = $("archivo"); }
+  if (!archivo) { errorCampo("archivo", "Falta elegir el video. Pulse «Seleccionar archivo» y busque un video MP4 en su equipo."); primero = $("archivo"); }
   else if (!/\.mp4$/i.test(archivo.name)) { errorCampo("archivo", "El archivo debe ser un video MP4 (su nombre termina en .mp4). Elija otro archivo."); primero = $("archivo"); }
   if (!titulo) { errorCampo("titulo", "Falta el título. Escriba un nombre corto, por ejemplo: Normas de seguridad en el taller."); primero = primero || $("titulo"); }
   if (primero) { primero.focus(); return; }
@@ -564,7 +564,7 @@ function pintarPersonas(rep) {
   $("vacio-personas").hidden = lista.length > 0;
   if (lista.length === 0) {
     $("vacio-personas").textContent = rep.empleados.length === 0
-      ? (rep.resumen.videos === 0 ? "Todavía no hay videos publicados. Suba uno desde «Subir un video»." : "Todavía no hay empleados para mostrar.")
+      ? (rep.resumen.videos === 0 ? "Todavía no hay videos publicados. Suba uno desde «Subir video»." : "Todavía no hay empleados para mostrar.")
       : "Ningún empleado está en esta situación.";
     return;
   }
@@ -640,7 +640,7 @@ function pintarVideosResultados(rep) {
   if (rep.videos.length === 0) {
     const p = document.createElement("p");
     p.className = "tarjeta vacio";
-    p.textContent = "Todavía no hay videos publicados. Suba uno desde «Subir un video».";
+    p.textContent = "Todavía no hay videos publicados. Suba uno desde «Subir video».";
     cont.append(p);
     return;
   }
@@ -733,7 +733,7 @@ async function iniciarApp() {
   const fuerte = document.createElement("strong");
   fuerte.textContent = "Siguiente paso:";
   $("paso-videos").append(fuerte, admin
-    ? " pulse «Ver video» para mirar uno, o «Subir un video» en el menú para agregar uno nuevo."
+    ? " pulse «Ver video» para mirar uno, o «Subir video» en el menú para agregar uno nuevo."
     : " pulse «Ver video» en el que quiera mirar.");
   poner("msg-login", "info", "");
   poner("error-login", "error", "");
