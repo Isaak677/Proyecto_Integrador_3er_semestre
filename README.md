@@ -31,6 +31,56 @@ Informe de programación y pruebas: [Fase4_POO_Grupo1.pdf](docs/Fase4_POO_Grupo1
 Diagrama de clases de la Fase 4: [F4_diagrama_clases.png](docs/diagramas/F4_diagrama_clases.png) (editable en `F4_diagrama_clases.drawio`).
 Para ejecutar el programa, sigan [app-go/README.md](app-go/README.md).
 
+## Interfaz gráfica
+
+La interfaz ayuda a que un usuario pueda utilizar la aplicación de manera más sencilla y rápida. Es una página web que se abre en el navegador; no hay que instalar nada en el equipo del usuario.
+
+La página la entrega el mismo servidor Go que usábamos en la Fase 4. Solo hay que levantar en PowerShell el servicio de FastAPI y el servidor Go, y después escribir en el navegador la dirección `http://IP-del-servidor:9000`. El código de la interfaz está en la carpeta `app-go/internal/web`.
+
+Informe de esta fase: [Interfaz_POO_Grupo1.pdf](docs/Interfaz_POO_Grupo1.pdf)
+
+### Requisitos
+- Go 1.20 o superior
+- Python 3.10 o superior
+- Dos equipos en la misma red, un navegador
+
+### Instalación (una sola vez)
+```
+git clone https://github.com/Isaak677/Proyecto_Integrador_3er_semestre.git
+cd Proyecto_Integrador_3er_semestre\auth-service
+pip install -r requirements.txt
+python crear_usuario.py emp_prueba empleado
+python crear_usuario.py admin_prueba administrador
+```
+Avisa lo del secreto TOTP y la app autenticadora
+
+Abrir los puertos en el equipo servidor (PowerShell como administrador):
+```
+New-NetFirewallRule -DisplayName "POO FastAPI y Go" -Direction Inbound -Protocol TCP -LocalPort 8000,9000 -Action Allow
+```
+
+### Ejecutar (equipo servidor, IP de ejemplo 192.168.100.7)
+Ventana 1, carpeta `auth-service`:
+```
+$env:AUTH_COOKIE_SECURE="0"
+$env:AUTH_ORIGENES="http://192.168.100.7:9000"
+python -m uvicorn main:app --host 192.168.100.7 --port 8000
+```
+Ventana 2, carpeta `app-go`:
+```
+$env:BIND_ADDR="192.168.100.7"
+$env:AUTH_URL="http://192.168.100.7:8000"
+$env:AUTH_URL_PUBLICA="http://192.168.100.7:8000"
+go run ./cmd/servidor
+```
+En el otro equipo: abrir `http://192.168.100.7:9000` en el navegador.
+
+### Problemas comunes
+El ping que falla es causado por el firewall, la IP del Wi-Fi vs. la del cable, las variables $env que solo duran en su ventana, la IP que puede cambiar si se reinicia el router
+
+### Librerías nuevas
+La página usa solo HTML, CSS y JavaScript sin frameworks, y el servidor solo la biblioteca estándar de Go
+
 ## Tablero de tareas
 
 Tareas de cada fase y su responsable: https://github.com/users/Isaak677/projects/1
